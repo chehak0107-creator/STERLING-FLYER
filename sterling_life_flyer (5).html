@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sterling Life - Premium Insurance Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2d1b3d 0%, #4a2c4a 50%, #5d1a3b 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(45deg, #c9a96e, #e8b76d, #c9a96e);
+            color: #1a0f1a;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(201, 169, 110, 0.3);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(0,0,0,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(0,0,0,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #ffff00;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 20px rgba(255,255,0,0.6);
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(45deg, #ffff00, #ffd700, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border: 3px solid #ffff00;
+            padding: 15px 25px;
+            border-radius: 15px;
+            background-color: rgba(0,0,0,0.8);
+            -webkit-text-fill-color: #ffff00;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            color: #ffff00;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .shield {
+            font-size: 3rem;
+            margin: 10px 0;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            color: #ffff00;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .plans-section {
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.15) 0%, rgba(232, 183, 109, 0.1) 100%);
+            border: 2px solid rgba(201, 169, 110, 0.3);
+            border-radius: 20px;
+            margin: 20px 0;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #c9a96e, #e8b76d, #c9a96e, #a67c52);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .plan-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(201, 169, 110, 0.2);
+        }
+
+        .plan-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .plan-description {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #f0f0f0;
+        }
+
+        .example {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ffd700;
+            font-style: italic;
+            color: #ffffff;
+        }
+
+        .best-for {
+            color: #ffd700;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .why-choose {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, rgba(232, 183, 109, 0.05) 100%);
+        }
+
+        .why-title {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+            color: #f5f5f5;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .contact-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #2d1b3d, #4a2c4a);
+        }
+
+        .contact-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            color: #ffffff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #1a0f1a;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .qr-section {
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+            color: #1a1a2e;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-placeholder {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        .scan-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(232,183,109,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 2rem; }
+            .plan-card { padding: 20px; margin: 15px 0; }
+            .qr-code { width: 180px; height: 180px; }
+        }
+
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2d1b3d;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #c9a96e, #e8b76d);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header shimmer">
+            <div class="logo">THE STERLING LIFE</div>
+            <div class="tagline">Insuring the Quality of Tomorrow</div>
+            <div class="shield">🛡️</div>
+            <div class="subtitle">Insurance Plans Made Simple</div>
+        </div>
+
+        <!-- Plans Section -->
+        <div class="plans-section">
+            <!-- Term Insurance -->
+            <div class="plan-card">
+                <div class="plan-title">1. Term Insurance – Pure Protection</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Cheapest insurance, big cover, no savings.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> At 30, pay only ₹8,000 per year → Family gets ₹1 crore if something happens.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> People with loans, kids, or dependents.</div>
+            </div>
+
+            <!-- Whole Life Insurance -->
+            <div class="plan-card">
+                <div class="plan-title">2. Whole Life Insurance – Lifetime Protection + Savings</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Covers you for your entire life.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> A businessman, age 40, takes a plan → Even if he lives till 95, his children still get payout after him.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> Leaving money behind as inheritance.</div>
+            </div>
+
+            <!-- Endowment Plans -->
+            <div class="plan-card">
+                <div class="plan-title">3. Endowment Plans – Savings + Insurance</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Savings plus guaranteed lump sum at maturity.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> Parents invest ₹30,000/year for 15 years → Get back ₹10–12 lakh at the end, plus life cover during those 15 years.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> Parents saving for child's college or future.</div>
+            </div>
+
+            <!-- ULIPs -->
+            <div class="plan-card">
+                <div class="plan-title">4. ULIPs – Investment + Insurance</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Insurance + mutual fund type investment.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> A 28-year-old invests ₹50,000/year → In 15 years, money grows with the stock market + life cover is included.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> Young professionals ready for long-term investing.</div>
+            </div>
+
+            <!-- Money-Back Plans -->
+            <div class="plan-card">
+                <div class="plan-title">5. Money-Back Plans – Periodic Payouts + Cover</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Get money back at regular intervals.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> A 20-year policy → Every 5 years, some money is returned (good for school fees, trips, emergencies). Final lump sum + life cover stays.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> Families needing cash at intervals.</div>
+            </div>
+
+            <!-- Pension Plans -->
+            <div class="plan-card">
+                <div class="plan-title">6. Pension / Annuity Plans – Retirement Income</div>
+                <div class="plan-description">
+                    <strong>What it is:</strong> Turns your savings into a monthly income for life.
+                </div>
+                <div class="example">
+                    <strong>Example:</strong> Invest ₹1 lakh/year till 60 → From retirement, get ₹25,000 every month like a salary.
+                </div>
+                <div class="best-for"><strong>Best For:</strong> People planning for financial independence in old age.</div>
+            </div>
+        </div>
+
+        <!-- Why Choose Section -->
+        <div class="why-choose">
+            <div class="why-title">✨ Why Choose The Sterling Life?</div>
+            <ul class="features">
+                <li>💎 Premium & Luxury Insurance Solutions</li>
+                <li>📋 Simple Plans for Every Life Stage</li>
+                <li>🤝 Trusted. Transparent. Secure.</li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="contact-item">📞 <strong>Call Us:</strong> +91-XXXXXXXXXX</div>
+            <div class="contact-item">🌐 <strong>Visit:</strong> www.sterlinglife.com</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            📍 India's Premium Insurance Partner
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior and animation triggers
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.plan-card');
+            
+            // Add stagger animation to cards
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add intersection observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
